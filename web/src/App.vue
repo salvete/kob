@@ -1,5 +1,6 @@
 <template>
   <NavBar />
+  <!-- 开启路由的视图 -->
   <router-view/>
 </template>
 

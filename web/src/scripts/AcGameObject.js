@@ -2,6 +2,7 @@ const AC_GAME_OBJECTS = []
 
 export class AcGameObject{
     constructor(){
+        // 一旦声明对象，则加入其中
         AC_GAME_OBJECTS.push(this);
         this.has_called_start = false;
         this.timedelta = 0;

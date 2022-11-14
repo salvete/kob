@@ -42,20 +42,20 @@
 import {useRoute} from 'vue-router';
 import {computed} from 'vue';
 
-    export default{
-        name: "NavBar",
-        setup: ()=>{
-            let route = useRoute();
-            let route_name = computed(()=>{
-                return route.name;
-            });
+export default{
+    name: "NavBar",
+    setup: ()=>{
+        let route = useRoute();
+        let route_name = computed(()=>{
+            return route.name;
+        });
 
-            return {
-                route_name,
-            }
-
+        return {
+            route_name,
         }
+
     }
+}
 </script>
 
 <style scoped>
