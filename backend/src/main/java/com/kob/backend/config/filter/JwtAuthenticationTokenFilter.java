@@ -35,6 +35,7 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
 
         token = token.substring(7);
 
+//        根据http传的Authorization里面的token获取用户id
         String userid;
         try {
             Claims claims = JwtUtil.parseJWT(token);
@@ -43,6 +44,7 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
             throw new RuntimeException(e);
         }
 
+//        根据userId获取用户信息
         User user = userMapper.selectById(Integer.parseInt(userid));
 
         if (user == null) {
@@ -53,6 +55,7 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
         UsernamePasswordAuthenticationToken authenticationToken =
                 new UsernamePasswordAuthenticationToken(loginUser, null, null);
 
+//        将用户的信息封装到上下文环境中
         SecurityContextHolder.getContext().setAuthentication(authenticationToken);
 
         filterChain.doFilter(request, response);
