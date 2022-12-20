@@ -3,13 +3,15 @@ import { Snake } from "./Snake";
 import { Wall } from "./Wall";
 
 export class GameMap extends AcGameObject{
-    constructor(ctx, parent){
+    constructor(ctx, parent, store){
         super();
 
         //画布
         this.ctx = ctx;
         //父组件
         this.parent = parent;
+
+        this.store = store;
 
         //每个小方块的变长(正方形)
         this.L = 0;
@@ -61,56 +63,24 @@ export class GameMap extends AcGameObject{
     }
 
     // 检查是否连通
-    check_connection(g, sx, sy, tx, ty){
-        if (sx == tx && sy == ty)
-            return true;
-        g[sx][sy] = true;
-        let dx = [-1,0,1,0], dy = [0,1,0,-1];
-        for (let i = 0; i < 4; i ++){
-            let x = sx + dx[i];
-            let y = sy + dy[i];
-            if (!g[x][y] && this.check_connection(g, x, y, tx, ty))
-                return true;
-        }
-        return false;
-    }
+    // check_connection(g, sx, sy, tx, ty){
+    //     if (sx == tx && sy == ty)
+    //         return true;
+    //     g[sx][sy] = true;
+    //     let dx = [-1,0,1,0], dy = [0,1,0,-1];
+    //     for (let i = 0; i < 4; i ++){
+    //         let x = sx + dx[i];
+    //         let y = sy + dy[i];
+    //         if (!g[x][y] && this.check_connection(g, x, y, tx, ty))
+    //             return true;
+    //     }
+    //     return false;
+    // }
 
     // 创造墙，墙对象会加入到全局的数组中，进行绘制，将坐标保存在Wall对象中，然后存入walls
     create_walls(){
-        const g = []
-
-        for (let r = 0; r < this.rows; r ++){
-            g[r] = []
-            for (let c = 0; c < this.cols; c ++){
-                g[r][c] = false;
-            }
-        }
-        // 创建墙
-        for (let r = 0; r < this.rows; r ++)
-            g[r][0] = g[r][this.cols-1] = true;
-
-        for (let c = 0; c < this.cols; c ++)
-            g[0][c] = g[this.rows-1][c] = true;
-
-        // 创建障碍物
-        for (let i  = 0; i < this.inner_walls_count; i ++){
-            for (let j = 0; j < 1000; j ++){
-                let r = parseInt(Math.random() * this.rows);
-                let c = parseInt(Math.random() * this.cols);
-                if (g[r][c] || g[c][r]) continue;
-                // 左下、右上角的位置空出来
-                if (r == this.rows - 2 && c == 1 || r == 1 && c == this.cols - 2)
-                    continue;
-                // 中心对称
-                // g[r][c] = g[c][r] = true;
-                g[r][c] = g[this.rows-1-r][this.cols-1-c] = true;
-                break;
-            }
-        }
-
-        //判断是否连通
-        const copy_g = JSON.parse(JSON.stringify(g));
-        if (!this.check_connection(copy_g, this.rows - 2, 1, 1, this.cols - 2)) return false;
+        
+        const g = this.store.state.pk.gamemap;
 
         for (let r = 0; r < this.rows; r ++){
             for (let c = 0; c < this.cols; c ++){

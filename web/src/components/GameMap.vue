@@ -10,15 +10,16 @@
 
     import {GameMap} from '@/scripts/GameMap';
     import {ref, onMounted} from 'vue';
+    import {useStore} from 'vuex';
 
     export default{
         name: 'GameMap',
         setup: ()=>{
             let parent = ref('');
             let canvas = ref('');
-
+            let store = useStore();
             onMounted(()=>{
-                new GameMap(canvas.value.getContext('2d'), parent.value);
+                new GameMap(canvas.value.getContext('2d'), parent.value, store);
             });
 
             return {
