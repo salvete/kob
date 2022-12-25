@@ -51,6 +51,10 @@ export class Snake extends AcGameObject{
         this.direction = d;
     }
 
+    set_color(color){
+        this.color = color;
+    }
+
     next_step(){
         const d = this.direction;
         this.next_cell = new Cell(this.cells[0].r + this.dr[d], this.cells[0].c + this.dc[d]);

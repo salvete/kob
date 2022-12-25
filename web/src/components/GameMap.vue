@@ -19,7 +19,10 @@
             let canvas = ref('');
             let store = useStore();
             onMounted(()=>{
-                new GameMap(canvas.value.getContext('2d'), parent.value, store);
+                store.commit(
+                    "updateGameObjecct", 
+                    new GameMap(canvas.value.getContext('2d'), parent.value, store)
+                    );
             });
 
             return {
