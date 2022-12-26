@@ -20,7 +20,7 @@ public class LoginController {
     private LoginService loginService;
 
     @PostMapping("/user/account/token/")
-    public Map<String, String> getToken(@RequestParam Map<String, String>args){
+    public Map<String, String> getToken(@RequestParam Map<String, String> args) {
         String username = args.get("username");
         String password = args.get("password");
         return loginService.getToken(username, password);

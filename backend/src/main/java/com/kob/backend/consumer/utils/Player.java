@@ -19,30 +19,30 @@ public class Player {
     private Integer sy;
     private List<Integer> steps;
 
-    public boolean check_tail_increasing(int step){ //判断当前步数是否增加蛇长度
+    public boolean check_tail_increasing(int step) { //判断当前步数是否增加蛇长度
         if (step <= 10) return true;
         return step % 3 == 1;
     }
 
-    public List<Cell> getCells(){
+    public List<Cell> getCells() {
         List<Cell> res = new ArrayList<>();
-        int[] dx = {-1,0,1,0}, dy = {0,1,0,-1};
+        int[] dx = {-1, 0, 1, 0}, dy = {0, 1, 0, -1};
         int x = sx, y = sy;
         int step = 0;
-        for (int d: steps){
+        for (int d : steps) {
             x += dx[d];
             y += dy[d];
             res.add(new Cell(x, y));
-            if (!check_tail_increasing(++ step)){
+            if (!check_tail_increasing(++step)) {
                 res.remove(0);
             }
         }
-        return  res;
+        return res;
     }
 
-    public String getStepsString(){
+    public String getStepsString() {
         StringBuilder sb = new StringBuilder();
-        for (Integer d: steps){
+        for (Integer d : steps) {
             sb.append(d);
         }
         return sb.toString();

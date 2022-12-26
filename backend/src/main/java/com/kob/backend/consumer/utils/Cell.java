@@ -13,7 +13,8 @@ import lombok.NoArgsConstructor;
 public class Cell {
     public int x;
     public int y;
-    public boolean isSame(Cell another){
+
+    public boolean isSame(Cell another) {
         return x == another.x && y == another.y;
     }
 }

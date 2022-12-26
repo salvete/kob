@@ -3,6 +3,7 @@ package com.kob.backend.consumer;
 /**
  * @description:
  */
+
 import com.alibaba.fastjson.JSONObject;
 import com.kob.backend.consumer.utils.Game;
 import com.kob.backend.consumer.utils.JWTAuthentication;
@@ -39,12 +40,12 @@ public class WebSocketServer {
     private Game game = null;
 
     @Autowired
-    public void setUserMapper(UserMapper userMapper){
+    public void setUserMapper(UserMapper userMapper) {
         WebSocketServer.userMapper = userMapper;
     }
 
     @Autowired
-    public void setRecordMapper(RecordMapper recordMapper){
+    public void setRecordMapper(RecordMapper recordMapper) {
         WebSocketServer.recordMapper = recordMapper;
     }
 
@@ -56,10 +57,10 @@ public class WebSocketServer {
         Integer userId = JWTAuthentication.getUserId(token);
         this.user = userMapper.selectById(userId);
 
-        if (this.user != null){
+        if (this.user != null) {
             users.put(userId, this);
             System.out.println(this.user);
-        }else {
+        } else {
             this.session.close();
         }
     }
@@ -67,7 +68,7 @@ public class WebSocketServer {
     @OnClose
     public void onClose() {
         // 关闭链接
-        if (users != null){
+        if (users != null) {
             users.remove(this.user.getId());
             matchpoll.remove(this.user);
         }
@@ -75,11 +76,11 @@ public class WebSocketServer {
     }
 
 
-    public void startMatching(){
+    public void startMatching() {
         System.out.println("start matching...");
         matchpoll.add(this.user);
 
-        while (matchpoll.size() >= 2){
+        while (matchpoll.size() >= 2) {
             Iterator<User> it = matchpoll.iterator();
 
             User a = it.next();
@@ -88,7 +89,7 @@ public class WebSocketServer {
             matchpoll.remove(a);
             matchpoll.remove(b);
 
-            Game game = new Game(13,14,20, a.getId(), b.getId());
+            Game game = new Game(13, 14, 20, a.getId(), b.getId());
             game.createMap();
             users.get(a.getId()).game = game;
             users.get(b.getId()).game = game;
@@ -121,15 +122,15 @@ public class WebSocketServer {
         }
     }
 
-    public void stopMatching(){
+    public void stopMatching() {
         System.out.println("stop matching....");
         matchpoll.remove(this.user);
     }
 
-    private void move(Integer direction){
-        if (game.getPlayerA().getId().equals(user.getId())){
+    private void move(Integer direction) {
+        if (game.getPlayerA().getId().equals(user.getId())) {
             game.setNextStepA(direction);
-        }else if (game.getPlayerB().getId().equals(user.getId())){
+        } else if (game.getPlayerB().getId().equals(user.getId())) {
             game.setNextStepB(direction);
         }
     }
@@ -143,16 +144,16 @@ public class WebSocketServer {
 
         if ("start-matching".equals(event)) {
             startMatching();
-        }else if ("stop-matching".equals(event)){
+        } else if ("stop-matching".equals(event)) {
             stopMatching();
-        }else if ("move".equals(event)){
+        } else if ("move".equals(event)) {
             move(data.getInteger("direction"));
         }
     }
 
-    public void sendMessage(String message){
-        synchronized (this.session){
-            try{
+    public void sendMessage(String message) {
+        synchronized (this.session) {
+            try {
                 this.session.getBasicRemote().sendText(message);
             } catch (IOException e) {
                 e.printStackTrace();

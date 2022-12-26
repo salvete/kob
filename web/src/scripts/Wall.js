@@ -1,7 +1,7 @@
-import { AcGameObject } from "./AcGameObject";
+import {AcGameObject} from "./AcGameObject";
 
-export class Wall extends AcGameObject{
-    constructor(r, c, gameMap){
+export class Wall extends AcGameObject {
+    constructor(r, c, gameMap) {
         super();
 
         this.r = r;
@@ -10,21 +10,21 @@ export class Wall extends AcGameObject{
         this.color = '#B37226';
     }
 
-    start(){
+    start() {
 
     }
 
-    update(){
+    update() {
         this.render();
     }
 
-    render(){
+    render() {
         const L = this.gameMap.L;
         const ctx = this.gameMap.ctx;
 
         ctx.fillStyle = this.color;
 
-        ctx.fillRect(L*this.c, L*this.r, L, L);
+        ctx.fillRect(L * this.c, L * this.r, L, L);
 
     }
 }

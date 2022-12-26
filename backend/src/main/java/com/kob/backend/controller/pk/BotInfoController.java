@@ -14,8 +14,8 @@ import java.util.Map;
 @RequestMapping("/pk/")
 public class BotInfoController {
     @RequestMapping("/getbotinfo")
-    public Map<String,String> getBotInfo(){
-        Map<String,String> bot = new HashMap<>();
+    public Map<String, String> getBotInfo() {
+        Map<String, String> bot = new HashMap<>();
         bot.put("bot_name", "小天才");
         bot.put("bot_rating", "1500");
         return bot;

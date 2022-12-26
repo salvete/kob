@@ -38,42 +38,42 @@ public class UpdateServiceImpl implements UpdateService {
         String description = data.get("description");
         String content = data.get("content");
 
-        if (title == null || title.length() == 0){
+        if (title == null || title.length() == 0) {
             map.put(error_message, "标题不能为空");
             return map;
         }
 
-        if (title.length() > 100){
+        if (title.length() > 100) {
             map.put(error_message, "标题长度过长，不能大于100");
             return map;
         }
 
-        if (description == null || description.length() == 0){
+        if (description == null || description.length() == 0) {
             description = "这个用户很懒，什么也没留下。";
         }
 
-        if (description.length() > 300){
+        if (description.length() > 300) {
             map.put(error_message, "Bot描述不能大于300");
             return map;
         }
 
-        if (content == null || content.length() == 0){
+        if (content == null || content.length() == 0) {
             map.put(error_message, "代码不能为空");
             return map;
         }
 
-        if (content.length() > 10000){
+        if (content.length() > 10000) {
             map.put(error_message, "代码长度不能超过10000");
             return map;
         }
 
         Bot bot = botMapper.selectById(bot_id);
-        if (bot == null){
+        if (bot == null) {
             map.put(error_message, "Bot不存在或者被删除");
             return map;
         }
 
-        if (!bot.getUserId().equals(user.getId())){
+        if (!bot.getUserId().equals(user.getId())) {
             map.put(error_message, "没有权限对Bot进行修改");
             return map;
         }

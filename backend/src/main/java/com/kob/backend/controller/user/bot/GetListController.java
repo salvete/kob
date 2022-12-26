@@ -17,7 +17,7 @@ public class GetListController {
     private GetListService getListService;
 
     @GetMapping("/user/bot/getlist/")
-    private List<Bot> get(){
+    private List<Bot> get() {
         return getListService.getList();
     }
 }

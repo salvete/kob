@@ -8,7 +8,7 @@ import io.jsonwebtoken.Claims;
  */
 public class JWTAuthentication {
 
-    public static Integer getUserId(String token){
+    public static Integer getUserId(String token) {
         Integer userId = -1;
         try {
             Claims claims = JwtUtil.parseJWT(token);

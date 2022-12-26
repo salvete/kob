@@ -24,7 +24,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         QueryWrapper<User> wrapper = new QueryWrapper<>();
         wrapper.eq("username", username);
         User user = userMapper.selectOne(wrapper);
-        if (user == null){
+        if (user == null) {
             throw new RuntimeException("该用户不存在");
         }
         return new UserDetailsImpl(user);

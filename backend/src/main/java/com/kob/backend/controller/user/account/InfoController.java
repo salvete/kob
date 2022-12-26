@@ -18,7 +18,7 @@ public class InfoController {
 
 
     @GetMapping("/user/account/info/")
-    public Map<String, String> getInfo(){
+    public Map<String, String> getInfo() {
         return infoService.getInfo();
     }
 }

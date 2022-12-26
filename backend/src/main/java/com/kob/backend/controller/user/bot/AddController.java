@@ -18,7 +18,7 @@ public class AddController {
     private AddService addService;
 
     @PostMapping("/user/bot/add/")
-    private Map<String, String> add(@RequestParam Map<String, String> data){
+    private Map<String, String> add(@RequestParam Map<String, String> data) {
         return addService.add(data);
     }
 }

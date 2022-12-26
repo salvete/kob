@@ -28,31 +28,30 @@ public class RegisterServiceImpl implements RegisterService {
     public Map<String, String> register(String username, String password, String confirmPassword) {
         Map<String, String> map = new HashMap<>();
         String error_message = "error_message";
-        if (username == null){
+        if (username == null) {
             map.put(error_message, "用户名不能为空");
             return map;
         }
 
         username = username.trim();
 
-        if (username.length() == 0){
+        if (username.length() == 0) {
             map.put(error_message, "用户名不能为空");
             return map;
         }
 
         if (password == null || confirmPassword == null
-                || password.length() == 0 || confirmPassword.length() == 0){
+                || password.length() == 0 || confirmPassword.length() == 0) {
             map.put(error_message, "密码不能为空");
             return map;
         }
 
-        if (username.length() > 100 || password.length() > 100 || confirmPassword.length() > 100)
-        {
+        if (username.length() > 100 || password.length() > 100 || confirmPassword.length() > 100) {
             map.put(error_message, "用户名或密码长度过长");
             return map;
         }
 
-        if (!password.equals(confirmPassword)){
+        if (!password.equals(confirmPassword)) {
             map.put(error_message, "两次输入的密码不一致");
             return map;
         }
@@ -60,7 +59,7 @@ public class RegisterServiceImpl implements RegisterService {
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", username);
         List<User> users = userMapper.selectList(queryWrapper);
-        if (!users.isEmpty()){
+        if (!users.isEmpty()) {
             map.put(error_message, "用户名已存在");
             return map;
         }

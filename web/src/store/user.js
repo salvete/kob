@@ -1,6 +1,6 @@
 import $ from 'jquery';
 
-export default{
+export default {
     state: {
         id: "",
         username: "",
@@ -9,23 +9,21 @@ export default{
         is_login: false,
         pulling_info: true,
     },
-    getters:{
-
-    },
-    mutations:{
-        updateUser(state, user){
+    getters: {},
+    mutations: {
+        updateUser(state, user) {
             state.id = user.id;
             state.username = user.username;
             state.photo = user.photo;
             state.is_login = user.is_login;
         },
-        updateToken(state, token){
+        updateToken(state, token) {
             state.token = token;
         },
-        updatePullingInfo(state, pulling_info){
+        updatePullingInfo(state, pulling_info) {
             state.pulling_info = pulling_info;
         },
-        logout(state){
+        logout(state) {
             state.id = '';
             state.username = '';
             state.photo = '';
@@ -34,7 +32,7 @@ export default{
         },
     },
     actions: {
-        login(context, data){
+        login(context, data) {
             $.ajax({
                 url: "http://localhost:3000/user/account/token/",
                 type: "post",
@@ -42,50 +40,48 @@ export default{
                     username: data.username,
                     password: data.password,
                 },
-                success(resp){
-                    if (resp.error_message === "success"){
+                success(resp) {
+                    if (resp.error_message === "success") {
                         localStorage.setItem("jwt_token", resp.token);
                         context.commit("updateToken", resp.token);
                         data.success(resp);
-                    }else{
+                    } else {
                         data.error(resp);
                     }
                 },
-                error(resp){
+                error(resp) {
                     data.error(resp);
                 },
             });
         },
-        getinfo(context, data){
+        getinfo(context, data) {
             $.ajax({
                 url: "http://localhost:3000/user/account/info/",
                 type: "get",
                 headers: {
                     Authorization: "Bearer " + context.state.token,
                 },
-                success(resp){
-                    if (resp.error_message === 'success'){
+                success(resp) {
+                    if (resp.error_message === 'success') {
                         context.commit('updateUser', {
                             ...resp,
                             is_login: true,
                         });
                         data.success(resp);
-                    }else {
+                    } else {
                         data.error(resp);
                     }
-                    
+
                 },
-                error(resp){
+                error(resp) {
                     data.error(resp);
                 }
-            });               
+            });
         },
-        logout(context){
+        logout(context) {
             localStorage.removeItem("jwt_token");
             context.commit("logout");
         }
     },
-    modules:{
-
-    }
+    modules: {}
 }

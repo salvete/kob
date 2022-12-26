@@ -18,7 +18,7 @@ public class RemoveController {
     private RemoveService removeService;
 
     @PostMapping("/user/bot/remove/")
-    private Map<String, String> delete(@RequestParam Map<String, String>data){
+    private Map<String, String> delete(@RequestParam Map<String, String> data) {
         return removeService.remove(data);
     }
 }

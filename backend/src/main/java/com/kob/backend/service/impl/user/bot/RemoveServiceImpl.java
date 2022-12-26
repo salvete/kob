@@ -29,10 +29,10 @@ public class RemoveServiceImpl implements RemoveService {
         UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
         User user = loginUser.getUser();
 
-        Map<String, String>map = new HashMap<>();
+        Map<String, String> map = new HashMap<>();
         String error_message = "error_message";
 
-        if (!data.containsKey("bot_id")){
+        if (!data.containsKey("bot_id")) {
             map.put(error_message, "bot_id不存在");
             return map;
         }
@@ -40,12 +40,12 @@ public class RemoveServiceImpl implements RemoveService {
         Integer bot_id = Integer.parseInt(data.get("bot_id"));
         Bot bot = botMapper.selectById(bot_id);
 
-        if (bot == null){
-            map.put(error_message,"不存在"+bot_id+"的Bot");
+        if (bot == null) {
+            map.put(error_message, "不存在" + bot_id + "的Bot");
             return map;
         }
 
-        if (!bot.getUserId().equals(user.getId())){
+        if (!bot.getUserId().equals(user.getId())) {
             map.put(error_message, "没有删除权限");
             return map;
         }

@@ -13,11 +13,11 @@ import java.util.concurrent.locks.ReentrantLock;
 /**
  * @description:
  */
-public class Game extends  Thread{
+public class Game extends Thread {
     final private Integer rows;
     final private Integer cols;
     final private Integer inner_walls_count;
-    final private  int[][] g;
+    final private int[][] g;
 
     private final Player playerA, playerB;
     private Integer nextStepA = null;
@@ -26,9 +26,9 @@ public class Game extends  Thread{
     private String status = "playing"; // playing -> finished
     private String loser = ""; // all:平局，A:A输，B:B输
 
-    final private static int[] dx = new int[]{-1,0,1,0}, dy = new int[]{0,1,0,-1};
+    final private static int[] dx = new int[]{-1, 0, 1, 0}, dy = new int[]{0, 1, 0, -1};
 
-    public Game(Integer rows, Integer cols, Integer inner_walls_count, Integer idA, Integer idB){
+    public Game(Integer rows, Integer cols, Integer inner_walls_count, Integer idA, Integer idB) {
         this.rows = rows;
         this.cols = cols;
         this.inner_walls_count = inner_walls_count;
@@ -37,46 +37,46 @@ public class Game extends  Thread{
         playerB = new Player(idB, 1, cols - 2, new ArrayList<>());
     }
 
-    public int[][] getG(){
+    public int[][] getG() {
         return g;
     }
 
-    public Player getPlayerA(){
+    public Player getPlayerA() {
         return playerA;
     }
 
-    public Player getPlayerB(){
+    public Player getPlayerB() {
         return playerB;
     }
 
-    public void setNextStepA(Integer nextStepA){
+    public void setNextStepA(Integer nextStepA) {
         lock.lock();
-        try{
+        try {
             this.nextStepA = nextStepA;
-        }finally {
+        } finally {
             lock.unlock();
         }
 
     }
 
-    public void setNextStepB(Integer nextStepB){
+    public void setNextStepB(Integer nextStepB) {
         lock.lock();
-        try{
+        try {
             this.nextStepB = nextStepB;
-        }finally {
+        } finally {
             lock.unlock();
         }
     }
 
-    private boolean check_connection(int sx, int sy, int tx, int ty){
+    private boolean check_connection(int sx, int sy, int tx, int ty) {
         if (sx == tx && sy == ty) return true;
         g[sx][sy] = 1;
 
-        for (int i = 0; i < 4; i ++){
+        for (int i = 0; i < 4; i++) {
             int x = sx + dx[i];
             int y = sy + dy[i];
-            if (x >= 0 && x < this.rows && y >= 0 && y < this.cols && g[x][y] == 0){
-                if (check_connection(x,y,tx,ty)){
+            if (x >= 0 && x < this.rows && y >= 0 && y < this.cols && g[x][y] == 0) {
+                if (check_connection(x, y, tx, ty)) {
                     g[sx][sy] = 0;
                     return true;
                 }
@@ -87,24 +87,24 @@ public class Game extends  Thread{
         return false;
     }
 
-    public boolean draw(){
-        for (int i = 0; i < this.rows; i ++){
-            for (int j = 0; j < this.cols; j ++){
+    public boolean draw() {
+        for (int i = 0; i < this.rows; i++) {
+            for (int j = 0; j < this.cols; j++) {
                 g[i][j] = 0;
             }
         }
 
-        for (int r = 0; r < this.rows; r ++){
+        for (int r = 0; r < this.rows; r++) {
             g[r][0] = g[r][this.cols - 1] = 1;
         }
-        for (int c = 0; c < this.cols; c ++){
+        for (int c = 0; c < this.cols; c++) {
             g[0][c] = g[this.rows - 1][c] = 1;
         }
 
         Random random = new Random();
 
-        for (int i = 0; i < this.inner_walls_count/2; i ++){
-            for (int j = 0; j < 1000; j ++){
+        for (int i = 0; i < this.inner_walls_count / 2; i++) {
+            for (int j = 0; j < 1000; j++) {
                 int r = random.nextInt(this.rows);
                 int c = random.nextInt(this.cols);
 
@@ -120,20 +120,20 @@ public class Game extends  Thread{
         return check_connection(this.rows - 2, 1, 1, this.cols - 2);
     }
 
-   public void createMap(){
-        for (int i = 0; i < 1000; i  ++){
+    public void createMap() {
+        for (int i = 0; i < 1000; i++) {
             if (draw())
                 break;
         }
     }
 
-    private boolean nextStep(){
-        for (int i = 0; i < 25; i ++){
+    private boolean nextStep() {
+        for (int i = 0; i < 25; i++) {
             try {
                 Thread.sleep(200);
                 lock.lock();
-                try{
-                    if (nextStepA != null && nextStepB != null){
+                try {
+                    if (nextStepA != null && nextStepB != null) {
                         playerA.getSteps().add(nextStepA);
                         playerB.getSteps().add(nextStepB);
                         return true;
@@ -148,22 +148,22 @@ public class Game extends  Thread{
         return false;
     }
 
-    private void sendAllMessage(String message){
+    private void sendAllMessage(String message) {
         WebSocketServer.users.get(playerA.getId()).sendMessage(message);
         WebSocketServer.users.get(playerB.getId()).sendMessage(message);
     }
 
 
-    private boolean check_valid(List<Cell> cellsA, List<Cell> cellsB){
+    private boolean check_valid(List<Cell> cellsA, List<Cell> cellsB) {
         int n = cellsA.size();
         Cell cell = cellsA.get(n - 1);
         if (g[cell.x][cell.y] == 1) return false;
 
-        for (int i = 0; i < n - 1; i ++){
+        for (int i = 0; i < n - 1; i++) {
             if (cellsA.get(i).isSame(cell)) return false;
         }
 
-        for (int i = 0; i < n - 1; i ++){
+        for (int i = 0; i < n - 1; i++) {
             if (cellsB.get(i).isSame(cell))
                 return false;
         }
@@ -172,51 +172,51 @@ public class Game extends  Thread{
     }
 
 
-    private void judge(){ //判断两名玩家
+    private void judge() { //判断两名玩家
         List<Cell> cellsA = playerA.getCells();
         List<Cell> cellsB = playerB.getCells();
 
         boolean validA = check_valid(cellsA, cellsB);
         boolean validB = check_valid(cellsB, cellsA);
 
-        if (!validA || !validB){
+        if (!validA || !validB) {
             status = "finished";
 
-            if (!validA && !validB){
+            if (!validA && !validB) {
                 loser = "all";
-            }else if (!validA){
+            } else if (!validA) {
                 loser = "A";
-            }else{
+            } else {
                 loser = "B";
             }
         }
     }
 
-    private void sendMove(){ //发送移动消息
+    private void sendMove() { //发送移动消息
         lock.lock();
-        try{
+        try {
             JSONObject resp = new JSONObject();
             resp.put("event", "move");
             resp.put("a_direction", nextStepA);
             resp.put("b_direction", nextStepB);
             nextStepA = nextStepB = null;
             sendAllMessage(resp.toJSONString());
-        }finally {
+        } finally {
             lock.unlock();
         }
     }
 
-    private String getMapString(){
+    private String getMapString() {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < rows; i ++){
-            for (int j = 0; j < cols; j ++){
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
                 sb.append(g[i][j]);
             }
         }
         return sb.toString();
     }
 
-    private void saveToDatabase(){
+    private void saveToDatabase() {
         Record record = new Record(
                 null,
                 playerA.getId(),
@@ -235,7 +235,7 @@ public class Game extends  Thread{
         WebSocketServer.recordMapper.insert(record);
     }
 
-    private void sendResult(){ //向两个Client公布结果
+    private void sendResult() { //向两个Client公布结果
         JSONObject resp = new JSONObject();
         resp.put("event", "result");
         resp.put("loser", loser);
@@ -245,28 +245,27 @@ public class Game extends  Thread{
 
     @Override
     public void run() {
-        for (int i = 0; i < 1000; i ++){
-            if (nextStep()){
+        for (int i = 0; i < 1000; i++) {
+            if (nextStep()) {
                 judge();
-                if (status.equals("playing")){
+                if (status.equals("playing")) {
                     sendMove();
-                }else{
+                } else {
                     sendResult();
                     break;
                 }
-            }else{
+            } else {
                 status = "finished";
                 lock.lock();
                 try {
                     if (nextStepA == null && nextStepB == null) {
                         loser = "all";
-                    }
-                    else if (nextStepA == null){
+                    } else if (nextStepA == null) {
                         loser = "A";
-                    }else{
+                    } else {
                         loser = "B";
                     }
-                }finally {
+                } finally {
                     lock.unlock();
                 }
                 sendResult();

@@ -18,7 +18,7 @@ public class UpdateController {
     private UpdateService updateService;
 
     @PostMapping("/user/bot/update/")
-    private Map<String, String> update(@RequestParam Map<String, String> data){
+    private Map<String, String> update(@RequestParam Map<String, String> data) {
         return updateService.update(data);
     }
 }

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class IndexController {
     @RequestMapping("/")
-    private String index(){
+    private String index() {
         return "这是主页面";
     }
 }
